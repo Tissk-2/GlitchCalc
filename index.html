@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A minimalist arithmetic puzzle game. Reach zero, build a streak, and sharpen your run.">
+    <meta name="theme-color" content="#fafaf8">
+    <title>GlitchCalc</title>
+    <link rel="stylesheet" href="styles.css?v=20260729e">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+    <main class="game-container" role="main">
+        <header class="game-header">
+            <button class="btn-help" id="btn-help" type="button" aria-label="How to play">?</button>
+            <h1 class="game-title">GlitchCalc</h1>
+        </header>
+
+        <section class="session-strip" aria-label="Current run">
+            <div class="session-metric">
+                <span class="metric-label">Score</span>
+                <strong class="metric-value" id="score-value" aria-live="polite">0</strong>
+            </div>
+            <div class="session-metric">
+                <span class="metric-label">Streak</span>
+                <strong class="metric-value" id="streak-value" aria-live="polite">0</strong>
+            </div>
+            <div class="session-metric">
+                <span class="metric-label">Difficulty</span>
+                <strong class="metric-value metric-value-text" id="difficulty-value">Easy</strong>
+            </div>
+        </section>
+
+        <section class="calculator" aria-label="Calculator display">
+            <div class="calc-bar">
+                <span class="badge badge-puzzle" id="badge-puzzle">Puzzle #1</span>
+                <span class="badge badge-moves" id="badge-moves">3 moves left</span>
+            </div>
+            <div class="calc-display" id="calc-display" aria-live="polite">0</div>
+            <ol class="move-trail" id="move-trail" aria-label="Moves made"></ol>
+        </section>
+
+        <p class="status-message" id="status-message" aria-live="polite">Reach 0 before you run out of moves.</p>
+
+        <section class="keypad" id="keypad" aria-label="Operation buttons">
+            <!-- Buttons generated dynamically by script.js -->
+        </section>
+
+        <footer class="secondary-controls">
+            <button class="btn btn-clr" id="btn-clr" type="button">Restart puzzle</button>
+        </footer>
+    </main>
+
+    <dialog class="modal" id="help-modal" aria-labelledby="help-title">
+        <div class="modal-content">
+            <h2 id="help-title">How to play</h2>
+            <p>You start with a number. Use the operation buttons to change it until you reach <strong>0</strong>.</p>
+            <ul>
+                <li>Each button press uses <strong>1 move</strong>.</li>
+                <li>Reach 0 before you run out of moves.</li>
+                <li>Restarting a puzzle resets your current streak.</li>
+            </ul>
+            <p>Build your score across harder puzzles. Your run resets when the page reloads.</p>
+            <button class="btn btn-close-modal" id="btn-close-help" type="button">Got it</button>
+        </div>
+    </dialog>
+
+    <script src="script.js?v=20260729e"></script>
+</body>
+</html>

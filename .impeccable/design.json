@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-01T15:06:25.021Z",
+  "title": "Design System: GlitchCalc",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "primary",
+        "displayName": "Graphite",
+        "canonical": "#1c1c1a",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#fafaf8"]
+      },
+      "soft-white": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "canonical": "#fafaf8",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#fafaf8"]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#ffffff"]
+      },
+      "hover-neutral": {
+        "role": "neutral",
+        "displayName": "Hover Neutral",
+        "canonical": "#f4f4f1",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#f4f4f1"]
+      },
+      "utility-gray": {
+        "role": "neutral",
+        "displayName": "Utility Gray",
+        "canonical": "#71716b",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#fafaf8"]
+      },
+      "border-soft": {
+        "role": "neutral",
+        "displayName": "Soft Border",
+        "canonical": "#e7e7e2",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#fafaf8"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Border",
+        "canonical": "#cdcdc6",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#a0a09a", "#cdcdc6", "#e7e7e2", "#fafaf8"]
+      },
+      "metric-muted": {
+        "role": "neutral",
+        "displayName": "Metric Muted",
+        "canonical": "#b8b8b2",
+        "tonalRamp": ["#1c1c1a", "#393936", "#575752", "#71716b", "#93938d", "#b8b8b2", "#deded9", "#fafaf8"]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Success Green",
+        "canonical": "#287a52",
+        "tonalRamp": ["#0d2a1c", "#15452e", "#1f613f", "#287a52", "#4a966d", "#75b392", "#abd2be", "#e7f2eb"]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger Red",
+        "canonical": "#b54a4a",
+        "tonalRamp": ["#351414", "#5a2424", "#823535", "#b54a4a", "#cc7070", "#df9f9f", "#efcaca", "#fff0f0"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Product Display",
+        "purpose": "The GlitchCalc title only."
+      },
+      "body": {
+        "displayName": "Interface Body",
+        "purpose": "Instructions, status text, and help content."
+      },
+      "numeric": {
+        "displayName": "Arithmetic Mono",
+        "purpose": "Values, operations, move counts, and move history."
+      },
+      "label": {
+        "displayName": "Compact Label",
+        "purpose": "Puzzle metadata and session metric labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "structural-frame",
+        "value": "10px 10px 0 #1c1c1a",
+        "purpose": "The desktop game frame; reduce to 5px at the narrow breakpoint."
+      },
+      {
+        "name": "control-definition",
+        "value": "0 1px 0 rgba(28, 28, 26, 0.04)",
+        "purpose": "Resting operation buttons only."
+      },
+      {
+        "name": "display-definition",
+        "value": "0 1px 2px rgba(28, 28, 26, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+        "purpose": "The calculator display surface."
+      },
+      {
+        "name": "dialog-lift",
+        "value": "0 24px 70px rgba(28, 28, 26, 0.13)",
+        "purpose": "The native help dialog only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "180ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Hover, focus, active, and color state transitions."
+      },
+      {
+        "name": "value-snap",
+        "value": "200ms cubic-bezier(0.2, 0.9, 0.25, 1)",
+        "purpose": "Confirms a valid arithmetic operation."
+      },
+      {
+        "name": "win-settle",
+        "value": "360ms cubic-bezier(0.2, 0.9, 0.25, 1)",
+        "purpose": "Confirms a solved puzzle once."
+      },
+      {
+        "name": "loss-shake",
+        "value": "280ms ease-out",
+        "purpose": "Signals a lost puzzle once, with no more than 5px displacement."
+      },
+      {
+        "name": "feedback-reveal",
+        "value": "220ms ease-out",
+        "purpose": "Introduces a new trail step or status message."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Game Frame",
+      "kind": "custom",
+      "refersTo": "game-frame",
+      "description": "The single bounded surface that contains the complete puzzle flow.",
+      "html": "<main class='ds-game-frame'>GlitchCalc puzzle</main>",
+      "css": ".ds-game-frame { width: min(100%, 440px); padding: 30px; color: var(--text-main, #1c1c1a); background: var(--bg-surface, #ffffff); border: 2px solid var(--text-main, #1c1c1a); border-radius: 26px; box-shadow: 10px 10px 0 var(--text-main, #1c1c1a); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }"
+    },
+    {
+      "name": "Session Strip",
+      "kind": "custom",
+      "refersTo": "session-strip",
+      "description": "A compact three-column summary for score, streak, and difficulty.",
+      "html": "<div class='ds-session-strip'><span>Score <strong>0</strong></span><span>Streak <strong>0</strong></span><span>Difficulty <strong>Easy</strong></span></div>",
+      "css": ".ds-session-strip { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; color: var(--text-inverse, #ffffff); background: var(--bg-primary, #1c1c1a); border: 2px solid var(--text-main, #1c1c1a); border-radius: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-session-strip span { display: flex; flex-direction: column; gap: 4px; padding: 13px 14px 14px; color: #b8b8b2; font-size: 11px; font-weight: 600; } .ds-session-strip span + span { border-left: 1px solid rgba(255,255,255,0.24); } .ds-session-strip strong { color: #ffffff; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 16px; }"
+    },
+    {
+      "name": "Calculator Display",
+      "kind": "custom",
+      "refersTo": "calculator-display",
+      "description": "The primary numeric surface and strongest point of focus.",
+      "html": "<output class='ds-calculator-display'>14</output>",
+      "css": ".ds-calculator-display { display: flex; min-height: 126px; align-items: center; justify-content: flex-end; padding: 30px 22px; color: var(--text-main, #1c1c1a); background: var(--bg-surface, #ffffff); border: 2px solid var(--text-main, #1c1c1a); border-radius: 17px; box-shadow: 0 1px 2px rgba(28,28,26,0.05), inset 0 1px 0 rgba(255,255,255,0.85); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Operation Button",
+      "kind": "button",
+      "refersTo": "button-operation",
+      "description": "A tactile arithmetic control used during active play.",
+      "html": "<button class='ds-btn-operation' type='button'>+3</button>",
+      "css": ".ds-btn-operation { min-width: 84px; min-height: 56px; color: var(--text-main, #1c1c1a); background: var(--bg-surface, #ffffff); border: 2px solid var(--text-main, #1c1c1a); border-radius: 11px; box-shadow: 0 1px 0 rgba(28,28,26,0.04); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 18px; cursor: pointer; transition: color 180ms, background-color 180ms, transform 180ms; } .ds-btn-operation:hover { color: #ffffff; background: #1c1c1a; transform: translate(-1px,-1px); } .ds-btn-operation:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 2px; } .ds-btn-operation:active { transform: translate(1px,1px) scale(0.98); box-shadow: none; }"
+    },
+    {
+      "name": "Primary Round Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The full-width Next Puzzle or Try Again action shown after a round.",
+      "html": "<button class='ds-btn-primary' type='button'>Next Puzzle</button>",
+      "css": ".ds-btn-primary { width: 100%; min-height: 56px; color: #ffffff; background: #1c1c1a; border: 2px solid #1c1c1a; border-radius: 11px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 180ms, background-color 180ms, transform 180ms; } .ds-btn-primary:hover { color: #1c1c1a; background: #ffffff; transform: translate(-1px,-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 2px; } .ds-btn-primary:active { transform: translate(1px,1px) scale(0.98); }"
+    },
+    {
+      "name": "Restart Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet secondary action that resets the current puzzle.",
+      "html": "<button class='ds-btn-restart' type='button'>Restart puzzle</button>",
+      "css": ".ds-btn-restart { min-height: 44px; padding: 0 18px; color: #71716b; background: transparent; border: 2px solid #1c1c1a; border-radius: 11px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 180ms, background-color 180ms; } .ds-btn-restart:hover { color: #1c1c1a; background: #f4f4f1; } .ds-btn-restart:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 2px; } .ds-btn-restart:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Help Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A circular 44px control that opens the native help dialog.",
+      "html": "<button class='ds-btn-help' type='button' aria-label='How to play'>?</button>",
+      "css": ".ds-btn-help { width: 44px; height: 44px; color: #71716b; background: transparent; border: 2px solid #1c1c1a; border-radius: 9999px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; cursor: pointer; transition: color 180ms, background-color 180ms; } .ds-btn-help:hover { color: #1c1c1a; background: #f4f4f1; } .ds-btn-help:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Help Dialog",
+      "kind": "custom",
+      "refersTo": "game-frame",
+      "description": "A focused native dialog for the short game instructions.",
+      "html": "<section class='ds-help-dialog'><h2>How to play</h2><p>Use the operation buttons to reach zero.</p><button type='button'>Got it</button></section>",
+      "css": ".ds-help-dialog { width: min(100%, 400px); padding: 30px; color: #1c1c1a; background: #fafaf8; border: 2px solid #1c1c1a; border-radius: 17px; box-shadow: 0 24px 70px rgba(28,28,26,0.13); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-help-dialog h2 { margin: 0 0 16px; font-size: 22px; } .ds-help-dialog p { margin: 0 0 24px; color: #71716b; font-size: 14px; line-height: 1.5; } .ds-help-dialog button { width: 100%; min-height: 44px; color: #ffffff; background: #1c1c1a; border: 2px solid #1c1c1a; border-radius: 11px; cursor: pointer; } .ds-help-dialog button:hover { background: #30302d; } .ds-help-dialog button:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Puzzle Desk",
+    "overview": "GlitchCalc should feel like a single, well-made puzzle placed on a clear desk. The interface is compact, centered, and calm. Strong black geometry creates instant hierarchy while generous white space gives every number and control room to breathe.\n\nThe player task always comes before portfolio display. Visual craft appears through alignment, contrast, responsive feedback, and precise component states, never through ornament. The system explicitly rejects neon arcade styling, casino-like rewards, fake calculator skeuomorphism, excessive motion, noisy game dashboards, and portfolio decoration that interrupts the puzzle.",
+    "keyCharacteristics": [
+      "Restrained monochrome palette with muted semantic state colors.",
+      "One stacked task flow inside a clearly bounded frame.",
+      "Crisp borders and a structural offset shadow.",
+      "System-first sans typography paired with a numeric monospace.",
+      "Short, state-driven motion with a reduced-motion alternative."
+    ],
+    "rules": [
+      {
+        "name": "The Graphite Hierarchy Rule",
+        "body": "Graphite carries structure and primary action. No competing accent color may take over the interface.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Color Rule",
+        "body": "Green and red communicate outcomes only. They never become decorative brand accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Sans, One Mono Rule",
+        "body": "Use sans for language and mono for arithmetic. Never add a display font or a third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numeric Focus Rule",
+        "body": "The current value is always the largest type on the screen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Structural Shadow Rule",
+        "body": "Hard offset shadows define the main object. Soft shadows are reserved for temporary elevation and never decorate every component.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the puzzle before the portfolio presentation.",
+      "Do use Graphite (#1c1c1a) for structure, focus, and primary action.",
+      "Do keep controls at least 44px high and preserve visible keyboard focus.",
+      "Do use 150ms to 360ms motion only to explain a state change or valid input.",
+      "Do respect reduced motion and keep status meaning visible without animation.",
+      "Do preserve the centered single-column flow and narrow-screen containment."
+    ],
+    "donts": [
+      "Don't use neon arcade styling.",
+      "Don't use casino-like rewards.",
+      "Don't use fake calculator skeuomorphism.",
+      "Don't use excessive motion or continuous animation.",
+      "Don't build noisy game dashboards around the puzzle.",
+      "Don't add portfolio decoration that interrupts the puzzle.",
+      "Don't add backend state, storage, external font requests, or decorative dependencies.",
+      "Don't use glass cards, gradient text, oversized rounded cards, or soft shadows on every control."
+    ]
+  }
+}
